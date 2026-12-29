@@ -1,6 +1,7 @@
 import "dotenv/config";
 import app from "./app.js";
 import connectDB from "./config/db.js";
+import { describeConnectionError } from "./config/db-errors.js";
 
 const port = process.env.PORT || 5000;
 
@@ -8,8 +9,8 @@ async function connectWithRetry() {
   try {
     await connectDB();
     console.log("Database connected");
-  } catch {
-    console.error("Database connection failed. Check MONGO_URI and network access.");
+  } catch (error) {
+    console.error(describeConnectionError(error));
     setTimeout(connectWithRetry, 10000);
   }
 }

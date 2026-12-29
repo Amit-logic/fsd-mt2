@@ -19,6 +19,8 @@ Run `npm run build` followed by `npm start` to serve the built frontend and API 
 
 The included `render.yaml` defines a web service. Connect this repository to Render and set the secret `MONGO_URI` in the service environment. Ensure your MongoDB network rules allow connections from the service. The health endpoint at `/health` returns 200 when the database is connected and 503 otherwise.
 
+For Atlas, open the Render service's **Connect** menu and find its outbound IP ranges. Add those ranges to the Atlas project's **Network Access** list. Render may share these ranges with other services, so use the listed ranges and keep database authentication enabled. Check the Render logs for connection errors.
+
 ## API
 
 | Method | Path | Purpose |
