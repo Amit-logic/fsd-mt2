@@ -1,5 +1,9 @@
 # Campus Lost and Found Portal
 
+## Live project
+
+**[Open Campus Lost and Found on Render](https://campus-lost-and-found-sw8t.onrender.com/)**
+
 A React and Vite application with an Express and MongoDB API for reporting, browsing, and managing campus lost and found items.
 
 ## Local development
