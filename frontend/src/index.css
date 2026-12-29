@@ -1,0 +1,11 @@
+body{margin:0;font-family:system-ui,sans-serif;background:#f3f6f8;color:#17252f}
+nav{display:flex;flex-wrap:wrap;gap:1rem;padding:1rem;background:#123c55;color:#fff}
+nav a{color:#cfe6f3}nav a.active{color:#ffd35a}
+main{max-width:720px;margin:auto;padding:1rem;min-height:75vh}
+footer{text-align:center;padding:1rem;border-top:1px solid #ccd}
+form{display:grid;gap:.6rem}label{display:grid;gap:.2rem}
+input,select,button{padding:.55rem;font:inherit}button{margin:.2rem;background:#123c55;color:#fff;border:0;border-radius:4px;cursor:pointer}
+.filters,.stats{display:flex;flex-wrap:wrap;gap:.6rem}
+.stats div{background:#fff;padding:1rem;border-left:6px solid #ffd35a;flex:1 1 140px}.stats b{display:block;font-size:2rem}
+ul{padding:0}li{list-style:none;background:#fff;padding:.8rem;margin:.5rem 0;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between}
+.badge{padding:.1rem .6rem;border-radius:9px;background:#ffe9a8}.Claimed{background:#cfe0ff}.Returned{background:#c9efd2}
