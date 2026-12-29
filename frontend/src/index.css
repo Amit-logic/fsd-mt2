@@ -1,11 +1,27 @@
-body{margin:0;font-family:system-ui,sans-serif;background:#f3f6f8;color:#17252f}
-nav{display:flex;flex-wrap:wrap;gap:1rem;padding:1rem;background:#123c55;color:#fff}
-nav a{color:#cfe6f3}nav a.active{color:#ffd35a}
-main{max-width:720px;margin:auto;padding:1rem;min-height:75vh}
-footer{text-align:center;padding:1rem;border-top:1px solid #ccd}
-form{display:grid;gap:.6rem}label{display:grid;gap:.2rem}
-input,select,button{padding:.55rem;font:inherit}button{margin:.2rem;background:#123c55;color:#fff;border:0;border-radius:4px;cursor:pointer}
-.filters,.stats{display:flex;flex-wrap:wrap;gap:.6rem}
-.stats div{background:#fff;padding:1rem;border-left:6px solid #ffd35a;flex:1 1 140px}.stats b{display:block;font-size:2rem}
-ul{padding:0}li{list-style:none;background:#fff;padding:.8rem;margin:.5rem 0;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between}
-.badge{padding:.1rem .6rem;border-radius:9px;background:#ffe9a8}.Claimed{background:#cfe0ff}.Returned{background:#c9efd2}
+﻿* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f3f6f8; color: #17252f; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1rem max(1rem, calc((100vw - 960px)/2)); background: #123c55; color: white; }
+nav strong { margin-right: auto; }
+nav a { color: #cfe6f3; text-decoration: none; }
+nav a.active, nav a:hover { color: #ffd35a; }
+main { max-width: 960px; margin: auto; padding: 1.5rem 1rem; min-height: 75vh; }
+footer { text-align: center; padding: 1rem; border-top: 1px solid #ccd; }
+form, fieldset { display: grid; gap: .85rem; }
+fieldset { border: 0; padding: 0; margin: 0; max-width: 580px; }
+label { display: grid; gap: .3rem; font-weight: 600; }
+input, select, button { padding: .65rem; font: inherit; border-radius: 6px; }
+input, select { border: 1px solid #aabac4; background: white; color: #17252f; }
+button { margin: .2rem; background: #123c55; color: white; border: 0; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+button.danger { background: #a12e35; }
+.filters, .stats { display: flex; flex-wrap: wrap; gap: .7rem; }
+.filters input { flex: 1 1 200px; }
+.stats div { background: white; padding: 1rem; border-left: 6px solid #ffd35a; border-radius: 6px; flex: 1 1 150px; }
+.stats b { display: block; font-size: 2rem; }
+ul { padding: 0; }
+li { list-style: none; background: white; padding: 1rem; margin: .6rem 0; border-radius: 6px; display: flex; flex-wrap: wrap; gap: .8rem; justify-content: space-between; }
+.badge { padding: .15rem .6rem; border-radius: 9px; background: #ffe9a8; }
+.Claimed { background: #cfe0ff; }
+.Returned { background: #c9efd2; }
+.notice { padding: .8rem 1rem; margin: 1rem 0; background: #fff3d5; border-radius: 6px; }
+:focus-visible { outline: 3px solid #b87a00; outline-offset: 2px; }

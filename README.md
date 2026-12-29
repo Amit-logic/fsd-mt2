@@ -17,7 +17,9 @@ The Vite development server proxies API requests to port 5000. If you use a diff
 
 Run `npm run build` followed by `npm start` to serve the built frontend and API from the same process. The server uses Render's `PORT` when provided.
 
-The included `render.yaml` defines a web service. Connect this repository to Render and set the secret `MONGO_URI` in the service environment. Ensure your MongoDB network rules allow connections from the service. The health endpoint at `/health` returns 200 when the database is connected and 503 otherwise.
+The included `render.yaml` defines a web service. Connect this repository to Render and set the secret `MONGO_URI` in the service environment. Ensure your MongoDB network rules allow connections from the service. The `/health` endpoint reports process health and connection state. The `/ready` endpoint returns 200 only when the database is connected and the configured user can read the items collection.
+
+The database user needs the `readWrite` role on `CampusLostFoundDB` to create, update, and delete reports.
 
 For Atlas, open the Render service's **Connect** menu and find its outbound IP ranges. Add those ranges to the Atlas project's **Network Access** list. Render may share these ranges with other services, so use the listed ranges and keep database authentication enabled. Check the Render logs for connection errors.
 

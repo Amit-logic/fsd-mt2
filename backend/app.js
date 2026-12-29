@@ -13,15 +13,16 @@ const app = express();
 app.use(cors(process.env.CLIENT_ORIGIN ? { origin: process.env.CLIENT_ORIGIN } : {}));
 app.use(express.json());
 
-app.get("/health", async (req, res) => {
-  if (mongoose.connection.readyState !== 1) {
-    return res.status(503).json({ database: "disconnected" });
-  }
+app.get("/health", (req, res) => {
+  res.json({ status: "ok", database: mongoose.connection.readyState === 1 ? "connected" : "disconnected" });
+});
+app.get("/ready", async (req, res) => {
+  if (mongoose.connection.readyState !== 1) return res.status(503).json({ ready: false });
   try {
     await Item.findOne().select("_id").maxTimeMS(3000).lean();
-    return res.json({ database: "connected" });
+    return res.json({ ready: true });
   } catch {
-    return res.status(503).json({ database: "unavailable" });
+    return res.status(503).json({ ready: false });
   }
 });
 app.use("/api", (req, res, next) => {

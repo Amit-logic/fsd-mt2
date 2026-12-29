@@ -5,5 +5,5 @@ export const getStats = async (req, res) => {
       [{}, { reportType: "Lost" }, { reportType: "Found" }, { status: "Open" }, { status: "Returned" }]
         .map(q => Item.countDocuments(q)));
     res.json({ total, lost, found, open, returned });
-  } catch { res.status(500).json({ message: "Unable to load dashboard statistics." }); }
+  } catch { res.status(503).json({ message: "Dashboard data is temporarily unavailable." }); }
 };

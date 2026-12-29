@@ -1,22 +1,36 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import ItemList from "../components/ItemList.jsx";
 import { getItems } from "../services/item.service.js";
+
 export default function BrowseItems() {
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState(null);
   const [search, setSearch] = useState("");
   const [type, setType] = useState("");
   const [category, setCategory] = useState("");
   const [error, setError] = useState("");
-  useEffect(() => { getItems().then(setItems).catch(e => setError(e.message)); }, []);
-  const shown = items.filter(i => i.itemName.toLowerCase().includes(search.toLowerCase())
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let active = true;
+    setError("");
+    setItems(null);
+    getItems().then(data => { if (active) setItems(data); })
+      .catch(e => { if (active) setError(e.message); });
+    return () => { active = false; };
+  }, [attempt]);
+  const shown = (items || []).filter(i => (i.itemName || "").toLowerCase().includes(search.toLowerCase())
     && (!type || i.reportType === type) && (!category || i.category === category));
-  return (<><h1>Browse items</h1>{error && <p>{error}</p>}
+  return <>
+    <h1>Browse items</h1>
     <div className="filters">
-      <input placeholder="Search by item name" value={search} onChange={e => setSearch(e.target.value)} />
-      <select value={type} onChange={e => setType(e.target.value)}>
+      <input aria-label="Search by item name" placeholder="Search by item name" value={search} onChange={e => setSearch(e.target.value)} />
+      <select aria-label="Filter by report type" value={type} onChange={e => setType(e.target.value)}>
         <option value="">All types</option><option>Lost</option><option>Found</option></select>
-      <select value={category} onChange={e => setCategory(e.target.value)}>
+      <select aria-label="Filter by category" value={category} onChange={e => setCategory(e.target.value)}>
         <option value="">All categories</option>
         {["Electronics","ID Card","Books","Bags","Accessories","Other"].map(c => <option key={c}>{c}</option>)}</select>
-    </div><ItemList items={shown} /></>);
+    </div>
+    {error ? <div className="notice" role="alert"><p>{error}</p>
+      <button onClick={() => setAttempt(n => n + 1)}>Try again</button></div>
+      : items === null ? <p role="status">Loading reports…</p> : <ItemList items={shown} />}
+  </>;
 }
