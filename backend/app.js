@@ -3,6 +3,7 @@ import cors from "cors";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import mongoose from "mongoose";
+import Item from "./models/Item.js";
 import itemRoutes from "./routes/item.routes.js";
 import dashboardRoutes from "./routes/dashboard.routes.js";
 
@@ -12,9 +13,16 @@ const app = express();
 app.use(cors(process.env.CLIENT_ORIGIN ? { origin: process.env.CLIENT_ORIGIN } : {}));
 app.use(express.json());
 
-app.get("/health", (req, res) => {
-  const connected = mongoose.connection.readyState === 1;
-  res.status(connected ? 200 : 503).json({ database: connected ? "connected" : "disconnected" });
+app.get("/health", async (req, res) => {
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).json({ database: "disconnected" });
+  }
+  try {
+    await Item.findOne().select("_id").maxTimeMS(3000).lean();
+    return res.json({ database: "connected" });
+  } catch {
+    return res.status(503).json({ database: "unavailable" });
+  }
 });
 app.use("/api", (req, res, next) => {
   if (mongoose.connection.readyState !== 1) {

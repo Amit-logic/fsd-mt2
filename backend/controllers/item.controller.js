@@ -3,7 +3,7 @@ const run = fn => async (req, res) => {
   try { await fn(req, res); }
   catch (e) {
     const bad = e.name === "ValidationError" || e.name === "CastError";
-    res.status(bad ? 400 : 500).json({ message: e.message });
+    res.status(bad ? 400 : 500).json({ message: bad ? e.message : "Unable to complete the item request." });
   }
 };
 const send = (res, item) => item ? res.json(item) : res.status(404).json({ message: "Item not found" });
