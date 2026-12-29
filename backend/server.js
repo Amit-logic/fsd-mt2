@@ -11,6 +11,13 @@ async function connectWithRetry() {
   try {
     await connectDB();
     console.log("Database connected");
+    try {
+      const name = decodeURIComponent(new URL(process.env.MONGO_URI).username);
+      console.log("Configured database user fingerprint:",
+        name ? createHash("sha256").update(name).digest("hex").slice(0, 12) : "empty");
+    } catch {
+      console.log("Configured database user fingerprint unavailable");
+    }
     // Diagnostic fingerprint only. Never log the connection string or password.
     try {
       const status = await mongoose.connection.db.admin().command({ connectionStatus: 1 });
